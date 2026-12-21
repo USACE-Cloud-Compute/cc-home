@@ -33,6 +33,7 @@ Before diving into Cloud Compute, you should have:
 ## Tutorials
 
 ### General Tutorials
+- [Stand-alone Docker tutorials](./tutorials/stand-alone/README.md) - Generate seeds, sample failure elevations and select storms without cccli
 - [Hello World](./tutorials/hello-world/README.md) - Basic introduction to running computes
 
 ### FFRD Program Tutorials
