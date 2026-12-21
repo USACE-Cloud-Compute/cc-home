@@ -1,0 +1,31 @@
+{
+  "stores": [{"name": "local", "store_type": "FS", "params": {"root": "/model"}}],
+  "inputs": [
+    {"name": "seeds", "store_name": "local", "paths": {"default": "output/seeds.json"}},
+    {"name": "blocks", "store_name": "local", "paths": {"default": "output/blocks.json"}}
+  ],
+  "outputs": [{"name": "events", "store_name": "local", "paths": {"default": "output/best_estimate.csv"}}],
+  "actions": [{
+    "name": "full_simulation_sst",
+    "type": "full_simulation_sst",
+    "attributes": {
+      "sampling_method": "best_estimate",
+      "sampling_level": "realization",
+      "por_start_date": "20100101",
+      "por_end_date": "20171231",
+      "storms_store": "local",
+      "storms_directory": "/model/inputs/storms/",
+      "fishnet_store": "local",
+      "fishnet_directory": "/model/output/fishnets/",
+      "fishnet_type_or_name": "Demo",
+      "storm_type_seasonality_distribution_store": "local",
+      "storm_type_seasonality_distribution_directory": "/model/inputs/seasonality/",
+      "basin_root_directory": "basins",
+      "basin_name": "Demo",
+      "calibration_event_names": ["dry", "wet"],
+      "seed_datasource_key": "seeds",
+      "blocks_datasource_key": "blocks",
+      "output_data_source": "events"
+    }
+  }]
+}

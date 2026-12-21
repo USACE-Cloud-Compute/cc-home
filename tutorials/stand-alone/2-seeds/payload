@@ -1,0 +1,24 @@
+{
+    "stores": [
+        {"name": "local", "store_type": "FS", "params": {"root": "/model"}}
+    ],
+    "inputs": [],
+    "outputs": [],
+    "actions": [
+        {
+            "name": "block-all-seed-generation",
+            "type": "block-all-seed-generation",
+            "attributes": {
+                "initial_event_seed": 1000,
+                "initial_realization_seed": 2000,
+                "plugins": ["fragilitycurveplugin", "hms-mutator"],
+                "block_dataset_name": "blockfile",
+                "block_store_type": "file",
+                "seed_dataset_name": "seeds",
+                "seed_store_type": "file"
+            },
+            "inputs": [{"name": "blockfile", "store_name": "local", "paths": {"default": "output/blocks.json"}}],
+            "outputs": [{"name": "seeds", "store_name": "local", "paths": {"default": "output/seeds.json"}}]
+        }
+    ]
+}

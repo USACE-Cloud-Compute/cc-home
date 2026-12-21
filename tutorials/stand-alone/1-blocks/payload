@@ -1,0 +1,21 @@
+{
+    "stores": [
+        {"name": "local", "store_type": "FS", "params": {"root": "/model"}}
+    ],
+    "inputs": [],
+    "outputs": [{"name": "blocks", "store_name": "local", "paths": {"default": "output/blocks.json"}}],
+    "actions": [
+        {
+            "name": "block-generation-fixed-length",
+            "type": "block-generation-fixed-length",
+            "attributes": {
+                "target_total_events": 4,
+                "blocks_per_realization": 2,
+                "target_events_per_block": 2,
+                "seed": 1234,
+                "outputdataset_name": "blocks",
+                "store_type": "file"
+            }
+        }
+    ]
+}

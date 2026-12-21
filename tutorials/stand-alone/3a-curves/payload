@@ -1,0 +1,24 @@
+{
+  "stores": [{"name": "local", "store_type": "FS", "params": {"root": "/model"}}],
+  "inputs": [],
+  "outputs": [],
+  "actions": [
+    {
+      "name": "combine-csv",
+      "type": "combine-csv",
+      "inputs": [
+        {"name": "north", "store_name": "local", "paths": {"default": "inputs/north.csv"}},
+        {"name": "south", "store_name": "local", "paths": {"default": "inputs/south.csv"}}
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "store_name": "local",
+          "paths": {
+            "default": "output/combined.json"
+          }
+        }
+      ]
+    }
+  ]
+}

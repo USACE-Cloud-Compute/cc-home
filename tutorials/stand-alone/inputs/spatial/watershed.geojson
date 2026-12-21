@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "crs": {"type": "name", "properties": {"name": "EPSG:5070"}},
+  "features": [{
+    "type": "Feature",
+    "id": 0,
+    "properties": {},
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [[[-600, -600], [600, -600], [600, 600], [-600, 600], [-600, -600]]]
+    }
+  }]
+}

@@ -1,0 +1,23 @@
+{
+  "stores": [{"name": "local", "store_type": "FS", "params": {"root": "/model"}}],
+  "inputs": [
+    {"name": "HMS Model", "store_name": "local", "paths": {"default": "inputs/spatial/sample.grid"}},
+    {"name": "TranspositionRegion", "store_name": "local", "paths": {"default": "inputs/spatial/region.geojson"}},
+    {"name": "WatershedBoundary", "store_name": "local", "paths": {"default": "inputs/spatial/watershed.geojson"}}
+  ],
+  "outputs": [
+    {"name": "ValidLocations", "store_name": "local", "paths": {"default": "output/fishnets"}}
+  ],
+  "actions": [
+    {
+      "name": "valid_stratified_locations",
+      "type": "valid_stratified_locations",
+      "attributes": {
+        "transposition_domain_driver": "GeoJSON",
+        "watershed_domain_driver": "GeoJSON",
+        "spacing": 1000,
+        "acceptance_threshold": 0
+      }
+    }
+  ]
+}
